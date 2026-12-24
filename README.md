@@ -4,6 +4,11 @@ Paste a transaction hash, get a plain-English receipt: what moved, what was appr
 
 **Facts come from the chain, not from a model.** Every number is decoded from the transaction's logs, calldata and receipt. Nothing is generated or guessed. (An LLM layer, if you add one, should only *reword* the structured result.)
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/explain-dark.png">
+  <img src="docs/explain-light.png" width="640" alt="A real Uniswap swap on Base, explained: what was sent, what was received and the fee.">
+</picture>
+
 ```
 "0xb66d…25e5 swapped 35.963637 INDY for 19.602404 USDC via Uniswap Universal Router."
 "0x8c46…1816 allowed 0x4857…c60b to spend 1,999.999999 USDC."   ⚠ unrecognised contract
@@ -13,6 +18,8 @@ Paste a transaction hash, get a plain-English receipt: what moved, what was appr
 ## Before you sign
 
 `/preview` answers "what am I signing?". Paste the request your wallet is showing and it simulates the transaction, or decodes the signature, and points out what could go wrong. Nothing is sent, and it never asks for a key.
+
+<img src="docs/preview.gif" width="640" alt="Checking three requests: a plain USDC transfer, an unlimited approval and a signature that could drain the wallet.">
 
 ```
 "You will let 0x1111…1111 spend unlimited USDC."                      danger: that's a personal wallet, not an app
